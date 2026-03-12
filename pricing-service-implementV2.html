@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Implementation Service Pricing</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1622;
+      --surface: #111E2E;
+      --surface2: #172438;
+      --surface3: #1D2E47;
+      --navy: #1E3A5F;
+      --blue: #1B6CA8;
+      --cyan: #00C2E0;
+      --cyan-border: rgba(0, 194, 224, 0.22);
+      --text: #E2EEF8;
+      --text-mid: #8BAECB;
+      --text-dim: #4A6880;
+      --border: rgba(255, 255, 255, 0.07);
+      --success: #00D68F;
+      --error: #FF6B6B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 15% 0%, rgba(0, 120, 212, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(107, 92, 231, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 120px;
+    }
+
+    /* HEADER */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 194, 224, 0.08);
+      border: 1px solid var(--cyan-border);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+
+    .header {
+      margin-bottom: 44px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .subtitle {
+      color: var(--text-mid);
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .rate-card {
+      background: var(--surface2);
+      border: 1px solid var(--cyan-border);
+      border-radius: 10px;
+      padding: 12px 20px;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rate-card .lbl {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .rate-card .val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .rate-card .note {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* LOADING / ERROR */
+    .state-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      gap: 16px;
+      color: var(--text-mid);
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .error-box {
+      background: rgba(255, 107, 107, 0.08);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: center;
+      color: var(--error);
+    }
+
+    .error-box button {
+      margin-top: 12px;
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid var(--error);
+      border-radius: 8px;
+      color: var(--error);
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .error-box button:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    /* LAST UPDATED badge */
+    .last-updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .last-updated .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter .2s;
+    }
+
+    .sec-head:hover {
+      filter: brightness(1.08);
+    }
+
+    .sec-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .sec-no {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .sec-subtotal {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .chevron {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .35);
+      transition: transform .3s;
+      margin-left: 4px;
+    }
+
+    .section.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .s-azure .sec-head {
+      background: linear-gradient(90deg, rgba(0, 120, 212, .18), rgba(0, 120, 212, .04));
+    }
+
+    .s-azure .sec-no {
+      background: rgba(0, 120, 212, .2);
+      color: #5BC0FF;
+    }
+
+    .s-azure .sec-subtotal,
+    .s-azure .sec-head .g-total {
+      color: #5BC0FF;
+    }
+
+    .s-aws .sec-head {
+      background: linear-gradient(90deg, rgba(255, 153, 0, .14), rgba(255, 153, 0, .03));
+    }
+
+    .s-aws .sec-no {
+      background: rgba(255, 153, 0, .18);
+      color: #FFB703;
+    }
+
+    .s-aws .sec-subtotal {
+      color: #FFB703;
+    }
+
+    .s-local .sec-head {
+      background: linear-gradient(90deg, rgba(107, 92, 231, .14), rgba(107, 92, 231, .03));
+    }
+
+    .s-local .sec-no {
+      background: rgba(107, 92, 231, .18);
+      color: #A89BF0;
+    }
+
+    .s-local .sec-subtotal {
+      color: #A89BF0;
+    }
+
+    .s-osc .sec-head {
+      background: linear-gradient(90deg, rgba(0, 200, 150, .13), rgba(0, 200, 150, .03));
+    }
+
+    .s-osc .sec-no {
+      background: rgba(0, 200, 150, .18);
+      color: #00D68F;
+    }
+
+    .s-osc .sec-subtotal {
+      color: #00D68F;
+    }
+
+    .sec-body {
+      overflow: hidden;
+      max-height: 5000px;
+      opacity: 1;
+      transition: max-height .35s ease, opacity .25s;
+      background: var(--surface);
+    }
+
+    .section.collapsed .sec-body {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: var(--surface2);
+    }
+
+    th {
+      padding: 9px 16px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.r {
+      text-align: right;
+    }
+
+    tr.group-head td {
+      background: rgba(255, 255, 255, 0.025);
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr.group-head .g-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr.group-head .pbi-tag {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 9px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0, 194, 224, .1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 194, 224, .2);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    tr.group-head .g-total {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      padding-right: 16px;
+      white-space: nowrap;
+    }
+
+    tr.sub-row {
+      border-bottom: 1px solid var(--border);
+      transition: background .12s;
+    }
+
+    tr.sub-row:hover {
+      background: var(--surface2);
+    }
+
+    tr.sub-row td {
+      vertical-align: middle;
+    }
+
+    tr.plain-row {
+      border-bottom: 1px solid var(--border);
+      transition: background .12s;
+    }
+
+    tr.plain-row:hover {
+      background: var(--surface2);
+    }
+
+    tr.plain-row td {
+      vertical-align: middle;
+    }
+
+    .td-indent {
+      padding: 10px 16px 10px 28px;
+      font-size: 12.5px;
+      color: var(--text-mid);
+      min-width: 220px;
+    }
+
+    .td-indent .arrow {
+      color: var(--text-dim);
+      margin-right: 6px;
+      font-size: 11px;
+    }
+
+    .td-indent .item-name {
+      color: var(--text);
+    }
+
+    .td-sub {
+      padding: 12px 16px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+
+    .td-sub .main-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .td-sub .sub-note {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .td-min {
+      padding: 10px 12px;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-mid);
+      min-width: 80px;
+      white-space: nowrap;
+    }
+
+    .min-note {
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .td-ctrl {
+      padding: 8px 12px;
+      min-width: 130px;
+    }
+
+    .qty-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+
+    .qty-btn:first-child {
+      border-radius: 7px 0 0 7px;
+    }
+
+    .qty-btn:last-child {
+      border-radius: 0 7px 7px 0;
+    }
+
+    .qty-btn:hover {
+      background: var(--navy);
+      color: var(--cyan);
+      border-color: var(--cyan-border);
+    }
+
+    .qty-input {
+      width: 52px;
+      height: 28px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: none;
+      border-right: none;
+      color: var(--cyan);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-inner-spin-button {
+      display: none;
+    }
+
+    .qty-input:focus {
+      background: var(--surface3);
+      box-shadow: inset 0 0 0 1px var(--cyan);
+    }
+
+    .td-cost {
+      padding: 10px 16px;
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+      min-width: 105px;
+    }
+
+    .td-price {
+      padding: 10px 16px;
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 120px;
+      white-space: nowrap;
+    }
+
+    .td-price.zero {
+      color: var(--text-dim);
+    }
+
+    .osc-platform {
+      padding: 14px 16px;
+      min-width: 110px;
+      vertical-align: middle;
+    }
+
+    .plat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .osc-desc {
+      padding: 12px 16px;
+      min-width: 300px;
+    }
+
+    .osc-note-box {
+      background: rgba(0, 200, 150, .05);
+      border-left: 3px solid rgba(0, 200, 150, .4);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 11.5px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    .osc-note-box ul {
+      padding-left: 0;
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .osc-note-box ul li {
+      display: flex;
+      gap: 6px;
+    }
+
+    .osc-note-box ul li::before {
+      content: '→';
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .ded-label {
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* SUMMARY */
+    .summary {
+      position: sticky;
+      bottom: 16px;
+      z-index: 10;
+      background: rgba(17, 30, 46, .95);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--cyan-border);
+      border-radius: 16px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .4);
+      margin-top: 8px;
+    }
+
+    .sum-items {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sum-item {
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .sum-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .sum-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+
+    .divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    .sum-grand .sum-lbl {
+      color: var(--cyan);
+    }
+
+    .sum-grand .sum-val {
+      font-size: 22px;
+      color: var(--cyan);
+    }
+
+    .sum-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .print-btn,
+    .reload-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 2px 14px rgba(0, 194, 224, .28);
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(0, 194, 224, .4);
+    }
+
+    .reload-btn {
+      background: transparent;
+      border: 1px solid var(--border) !important;
+      color: var(--text-mid);
+    }
+
+    .reload-btn:hover {
+      border-color: var(--cyan-border) !important;
+      color: var(--cyan);
+    }
+
+    @media(max-width:680px) {
+      .td-cost {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+
+      body::before {
+        display: none;
+      }
+
+      .summary {
+        position: static;
+        background: #f0f4f8;
+        border: 1px solid #ccc;
+      }
+
+      .print-btn,
+      .reload-btn {
+        display: none;
+      }
+
+      .section.collapsed .sec-body {
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+
+      thead tr {
+        background: #e8f0f8 !important;
+      }
+
+      .qty-btn {
+        display: none;
+      }
+      tr.pdf-hide { display: none !important; }
+      .section.pdf-hide { display: none !important; }
+      .qty-input { border: none !important; background: transparent !important; color: #111 !important; font-weight: 700; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="header">
+      <div class="badge"><span class="badge-dot"></span>IT Service Pricing</div>
+      <div class="header-row">
+        <div>
+          <h1>IT <span>Implementation</span><br>Service Price Calculator</h1>
+          <div class="subtitle">ข้อมูลราคาโหลดจาก Google Sheets — Admin สามารถแก้ไขได้ทันที<br>
+            รายการ <strong style="color:var(--cyan)">price by item</strong> ปรับ Man-day แยกได้ทีละ item</div>
+        </div>
+        <div class="rate-card">
+          <div class="lbl">Rate Card</div>
+          <div class="val" id="rate-display">฿–</div>
+          <div class="note">per Man-day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic content rendered here -->
+    <div id="app">
+      <div class="state-box">
+        <div class="spinner"></div>
+        <div>กำลังโหลดข้อมูลจาก Google Sheets…</div>
+      </div>
+    </div>
+
+    <div class="summary" id="summary" style="display:none">
+      <div class="sum-items">
+        <div class="sum-item">
+          <div class="sum-lbl">☁️ Azure</div>
+          <div class="sum-val" id="sv-azure">฿0</div>
+        </div>
+        <div class="divider"></div>
+        <div class="sum-item">
+          <div class="sum-lbl">🟡 AWS</div>
+          <div class="sum-val" id="sv-aws">฿0</div>
+        </div>
+        <div class="divider"></div>
+        <div class="sum-item">
+          <div class="sum-lbl">🖥️ Local</div>
+          <div class="sum-val" id="sv-local">฿0</div>
+        </div>
+        <div class="divider"></div>
+        <div class="sum-item">
+          <div class="sum-lbl">🛡️ OSC</div>
+          <div class="sum-val" id="sv-osc">฿0</div>
+        </div>
+        <div class="divider"></div>
+        <div class="sum-item sum-grand">
+          <div class="sum-lbl">Grand Total</div>
+          <div class="sum-val" id="sv-grand">฿0</div>
+        </div>
+      </div>
+      <div class="sum-actions">
+        <button class="reload-btn" onclick="loadData()">↻ Refresh</button>
+        <button class="print-btn" onclick="exportPDF()">🖨 Export PDF</button>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    // ============================================================
+    // CONFIG — แก้ตรงนี้เพื่อเชื่อมกับ n8n
+    // ============================================================
+    const N8N_WEBHOOK = 'https://n8n.fth-hit.com/webhook/pricing-data';
+    // ============================================================
+
+    const fmt = n => '฿' + Math.round(n).toLocaleString('th-TH');
+
+    const SEC_CONFIG = {
+      azure: { label: 'Implement / Deployment Azure', icon: '☁️', no: '01', cls: 's-azure', sumId: 'sv-azure' },
+      aws: { label: 'Implement / Deployment AWS', icon: '🟡', no: '02', cls: 's-aws', sumId: 'sv-aws' },
+      local: { label: 'Implement / Deployment Local Cloud', icon: '🖥️', no: '03', cls: 's-local', sumId: 'sv-local' },
+      osc: { label: 'OSC 1 Year — 8×5×NBD', icon: '🛡️', no: '04–06', cls: 's-osc', sumId: 'sv-osc' },
+    };
+
+    const OSC_COLORS = {
+      azure: { bg: 'rgba(0,120,212,.15)', color: '#5BC0FF', icon: '☁️' },
+      aws: { bg: 'rgba(255,153,0,.15)', color: '#FFB703', icon: '🟡' },
+      local: { bg: 'rgba(107,92,231,.15)', color: '#A89BF0', icon: '🖥️' },
+    };
+
+    let globalRate = 12800;
+
+    // ── RENDER ──────────────────────────────────────────────────
+    function renderAll(data) {
+      globalRate = data.rate || 12800;
+      document.getElementById('rate-display').textContent = '฿' + globalRate.toLocaleString('th-TH');
+
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+
+      // updated timestamp
+      if (data.updated_at) {
+        const el = document.createElement('div');
+        el.className = 'last-updated';
+        el.innerHTML = `<span class="dot"></span> อัปเดตล่าสุด: ${new Date(data.updated_at).toLocaleString('th-TH')}`;
+        app.appendChild(el);
+      }
+
+      const sections = ['azure', 'aws', 'local', 'osc'];
+      sections.forEach(secKey => {
+        const items = data.sections?.[secKey];
+        if (!items || items.length === 0) return;
+        const cfg = SEC_CONFIG[secKey];
+        app.appendChild(buildSection(secKey, cfg, items));
+      });
+
+      document.getElementById('summary').style.display = 'flex';
+      recalc();
+    }
+
+    function buildSection(secKey, cfg, items) {
+      const sec = document.createElement('div');
+      sec.className = `section ${cfg.cls} collapsed`;
+      sec.id = `sec-${secKey}`;
+
+      sec.innerHTML = `
+    <div class="sec-head" onclick="toggleSec('sec-${secKey}')">
+      <span class="sec-icon">${cfg.icon}</span>
+      <span class="sec-title">${cfg.label}</span>
+      <span class="sec-no">${cfg.no}</span>
+      <span class="sec-subtotal" id="st-${secKey}">฿0</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      ${secKey === 'osc' ? buildOscTable(items) : buildImplTable(secKey, items)}
+    </div>`;
+      return sec;
+    }
+
+    function buildImplTable(secKey, items) {
+      const rows = items.map(item => {
+        if (item.type === 'plain') {
+          return `
+        <tr class="plain-row" data-rate="${globalRate}" data-sec="${secKey}">
+          <td class="td-sub">
+            <div class="main-name">${item.name}</div>
+            ${item.note ? `<div class="sub-note">${item.note}</div>` : ''}
+          </td>
+          <td class="td-min">${item.min_md}<div class="min-note">MD</div></td>
+          <td class="td-ctrl"><div class="qty-wrap">
+            <button class="qty-btn" onclick="adj(this,-0.5)">−</button>
+            <input class="qty-input" type="number" value="${item.default_md}" min="0" step="0.5" oninput="recalc()">
+            <button class="qty-btn" onclick="adj(this,0.5)">+</button>
+          </div></td>
+          <td class="td-cost">฿${globalRate.toLocaleString('th-TH')}</td>
+          <td class="td-price rp ${item.default_md == 0 ? 'zero' : ''}">฿${(globalRate * item.default_md).toLocaleString('th-TH')}</td>
+        </tr>`;
+        }
+        // pbi group
+        const gid = `${secKey}-${item.group_id}`;
+        const subRows = item.sub_items.map(sub => `
+      <tr class="sub-row" data-rate="${globalRate}" data-sec="${secKey}" data-group="${gid}">
+        <td class="td-indent"><span class="arrow">↳</span><span class="item-name">${sub.name}</span></td>
+        <td class="td-min">${item.min_md}<div class="min-note">MD / item</div></td>
+        <td class="td-ctrl"><div class="qty-wrap">
+          <button class="qty-btn" onclick="adj(this,-0.5)">−</button>
+          <input class="qty-input" type="number" value="${sub.default_md ?? 0}" min="0" step="0.5" oninput="recalc()">
+          <button class="qty-btn" onclick="adj(this,0.5)">+</button>
+        </div></td>
+        <td class="td-cost">฿${globalRate.toLocaleString('th-TH')}</td>
+        <td class="td-price rp zero">฿0</td>
+      </tr>`).join('');
+
+        return `
+      <tr class="group-head" data-sec="${secKey}">
+        <td colspan="2"><span class="g-name">${item.name}</span><span class="pbi-tag">price by item</span></td>
+        <td colspan="2" style="font-size:11px;color:var(--text-dim);padding-left:16px">${item.sub_items.map(s => s.name).join(' · ')}</td>
+        <td class="g-total rp-group" data-group="${gid}">฿0</td>
+      </tr>${subRows}`;
+      }).join('');
+
+      return `<table>
+    <thead><tr>
+      <th>Sub-Item / Item</th>
+      <th class="r" style="width:80px">Min MD</th>
+      <th style="width:140px;text-align:center">Man-day</th>
+      <th class="r" style="width:105px">Cost/day</th>
+      <th class="r" style="width:125px">Price (THB)</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+    }
+
+    function buildOscTable(items) {
+      const rows = items.map(item => {
+        const c = OSC_COLORS[item.platform] || OSC_COLORS.azure;
+        const price = item.price || (globalRate * 4);
+        return `
+      <tr class="plain-row" data-rate="${price}" data-sec="osc">
+        <td class="osc-platform">
+          <span class="plat-badge" style="background:${c.bg};color:${c.color}">${c.icon} ${item.platform_label || item.platform}</span>
+        </td>
+        <td class="osc-desc">
+          <div class="osc-note-box">
+            <strong>${item.name}</strong>
+            ${(() => {
+            // If osc_details from Sheets exists → render it
+            if (item.osc_details && item.osc_details.length > 0) {
+              const lines = item.osc_details.map(l => `<li>${l}</li>`).join('');
+              return `<ul>${lines}</ul>`;
+            }
+            // Fallback
+            return `<ul><li>SLA ${item.sla || '8×5×NBD'} | Period: TBD</li></ul>`;
+          })()}
+          </div>
+        </td>
+        <td class="td-ctrl" style="vertical-align:middle">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="adj(this,-1)">−</button>
+            <input class="qty-input" type="number" value="${item.default_qty ?? 0}" min="0" step="1" oninput="recalc()">
+            <button class="qty-btn" onclick="adj(this,1)">+</button>
+          </div>
+        </td>
+        <td class="td-cost" style="vertical-align:middle">฿${price.toLocaleString('th-TH')}</td>
+        <td class="td-price rp" style="vertical-align:middle">฿${price.toLocaleString('th-TH')}</td>
+      </tr>`;
+      }).join('');
+
+      return `<table>
+    <thead><tr>
+      <th style="width:120px">Platform</th><th>Package Detail</th>
+      <th style="width:100px;text-align:center">Qty</th>
+      <th class="r" style="width:115px">Price/Pack</th>
+      <th class="r" style="width:125px">Total (THB)</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+    }
+
+    // ── CALC ────────────────────────────────────────────────────
+    function recalc() {
+      const secTotals = {};
+      const groupTotals = {};
+
+      document.querySelectorAll('tr[data-rate]').forEach(row => {
+        const rate = parseFloat(row.dataset.rate) || 0;
+        const qty = parseFloat(row.querySelector('.qty-input')?.value) || 0;
+        const p = rate * qty;
+        const sec = row.dataset.sec;
+        const grp = row.dataset.group;
+        secTotals[sec] = (secTotals[sec] || 0) + p;
+        if (grp) groupTotals[grp] = (groupTotals[grp] || 0) + p;
+        const cell = row.querySelector('.rp');
+        if (cell) { cell.textContent = fmt(p); cell.className = 'td-price rp' + (p === 0 ? ' zero' : ''); }
+      });
+
+      document.querySelectorAll('.rp-group').forEach(cell => {
+        const grp = cell.dataset.group;
+        const t = groupTotals[grp] || 0;
+        cell.textContent = fmt(t);
+        cell.className = 'g-total rp-group' + (t === 0 ? ' zero' : '');
+      });
+
+      let grand = 0;
+      Object.entries(secTotals).forEach(([sec, t]) => {
+        grand += t;
+        const stEl = document.getElementById(`st-${sec}`);
+        const svEl = document.getElementById(`sv-${sec}`);
+        if (stEl) stEl.textContent = fmt(t);
+        if (svEl) svEl.textContent = fmt(t);
+      });
+      document.getElementById('sv-grand').textContent = fmt(grand);
+    }
+
+    function adj(btn, delta) {
+      const inp = btn.parentElement.querySelector('.qty-input');
+      inp.value = Math.max(0, Math.round(((parseFloat(inp.value) || 0) + delta) * 10) / 10);
+      recalc();
+    }
+
+    function toggleSec(id) { document.getElementById(id)?.classList.toggle('collapsed'); }
+
+    // ── LOAD DATA ───────────────────────────────────────────────
+    async function loadData() {
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="state-box"><div class="spinner"></div><div>กำลังโหลดข้อมูล…</div></div>';
+      document.getElementById('summary').style.display = 'none';
+
+      try {
+        const res = await fetch(N8N_WEBHOOK, { method: 'GET', headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderAll(data);
+      } catch (err) {
+        app.innerHTML = `
+      <div class="state-box">
+        <div class="error-box">
+          <div style="font-size:24px;margin-bottom:8px">⚠️</div>
+          <div style="font-size:14px;margin-bottom:4px">ไม่สามารถโหลดข้อมูลได้</div>
+          <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px">${err.message}</div>
+          <div style="font-size:11px;color:var(--text-dim)">ตรวจสอบ N8N_WEBHOOK URL และ n8n workflow ว่า active อยู่</div>
+          <button onclick="loadData()">↻ ลองใหม่</button>
+        </div>
+      </div>`;
+      }
+    }
+
+
+    function exportPDF() {
+      const hidden = [];
+
+      // Hide rows with qty = 0
+      document.querySelectorAll('tr[data-rate]').forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty-input')?.value) || 0;
+        if (qty === 0) { row.classList.add('pdf-hide'); hidden.push(row); }
+      });
+
+      // Hide group-head if all its sub-rows are hidden
+      document.querySelectorAll('tr.group-head').forEach(gh => {
+        const grp = gh.querySelector('.rp-group')?.dataset.group;
+        if (!grp) return;
+        const subs = document.querySelectorAll(`tr[data-group="${grp}"]`);
+        const allZero = [...subs].every(r => r.classList.contains('pdf-hide'));
+        if (allZero) { gh.classList.add('pdf-hide'); hidden.push(gh); }
+      });
+
+      // Hide entire section if subtotal = 0
+      document.querySelectorAll('.section').forEach(sec => {
+        const total = [...sec.querySelectorAll('tr[data-rate]')].reduce((s, r) => {
+          return s + (parseFloat(r.dataset.rate)||0) * (parseFloat(r.querySelector('.qty-input')?.value)||0);
+        }, 0);
+        if (total === 0) { sec.classList.add('pdf-hide'); hidden.push(sec); }
+      });
+
+      window.print();
+
+      // Restore after print
+      setTimeout(() => hidden.forEach(el => el.classList.remove('pdf-hide')), 500);
+    }
+
+    loadData();
+  </script>
+</body>
+
+</html>
